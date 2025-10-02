@@ -1,0 +1,4 @@
+.sidebar.open ~ .home-section {
+    margin-left: 250px;
+}
+

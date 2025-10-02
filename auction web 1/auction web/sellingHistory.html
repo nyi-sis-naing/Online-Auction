@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Selling History</title>
+    <link rel="stylesheet" href="userprofile.css">
+    <link rel="stylesheet" href="sellingHistory.css">
+
+    <!-- Link Styles -->
+    <script defer src="userprofile.js"></script>
+    <script defer src="sellingHistory.js"></script>
+    <!-- Bootstrap link -->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <script src="https://code.jquery.com/jquery-3.2.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.11.0/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+
+    <!-- Font Awesome -->
+    <script src="https://kit.fontawesome.com/3199f86940.js" crossorigin="anonymous"></script>
+
+    <!-- Font family -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@300;400;700;900&display=swap" rel="stylesheet">
+</head>
+<body style="background-color: skyblue;">
+    <!-----------Sidebar Section----------->
+    <div class="sidebar">
+        <div class="logo_details">
+            <div class="logo_name">
+                <a href="home.html" style="text-decoration: none; color:white;">
+                    <i class='bx bx-left-arrow-alt' style="color: white;"></i>Home
+                </a>
+            </div>     
+            <i class="bx bx-menu" id="btn" style="color: #fff;"></i>
+        </div>
+        <ul class="nav-list">
+            <li>
+                <a href="userprofile.html">
+                    <i class="bx bx-grid-alt"></i>
+                    <span class="link_name">Dashboard</span>
+                </a>
+                <span class="tooltip">Dashboard</span>
+            </li>
+            <li>
+                <a href="currentbid.html">
+                    <i class="bx bx-cart-alt"></i>
+                    <span class="link_name">Current Bids</span>
+                </a>
+                <span class="tooltip">Current Bids</span>
+            </li>
+            <li>
+                <a href="#">
+                    <i class='bx bx-purchase-tag-alt'></i>
+                    <span class="link_name">Sell an Item</span>
+                </a>
+                <span class="tooltip">Sell an Item</span>
+            </li>
+            <li>
+                <a href="biddingHistory.html">
+                    <i class='bx bx-history'></i>
+                    <span class="link_name">Bidding History</span>
+                </a>
+                <span class="tooltip">Bidding History</span>
+            </li>
+            <li>
+                <a href="sellingHistory.html" style="background-color: #fff !important;">
+                    <i class="bx bx-folder"></i>
+                    <span class="link_name">Selling History</span>
+                </a>
+                <span class="tooltip">Selling History</span>
+            </li>
+            <li>
+                <a href="editprofile.html">
+                    <i class='bx bx-edit-alt'></i>
+                    <span class="link_name">Edit Profile</span>
+                </a>
+                <span class="tooltip">Edit Profile</span>
+            </li>
+            <li class="profile" style="margin-bottom: 10px;">
+                <div class="profile_details">
+                    <img src="img/user.webp" alt="profile image">
+                    <div class="profile_content">
+                        <div class="name">Ye Yint Aung</div>
+                    </div>
+                </div>
+                <i class="bx bx-log-out" id="log_out" style="color: #fff;"></i>
+            </li>
+        </ul>
+    </div>
+    <!-----------Sidebar Section End----------->
+    <!-- Main Content Section -->
+    <div class="home-section">
+        <div class="historycontainer">
+            <h2 >Selling History</h2>
+            <!-- Filters -->
+            <div class="filters">
+                <label for="filterStatus">Status:</label>
+                <select id="filterStatus"> 
+                    <option value="all">All</option>
+                    <option value="sold">Sold</option>
+                    <option value="unsold">Unsold</option>
+                </select>
+            </div>
+            <!-- Selling List -->
+            <div class="selling-list">
+                
+                <div class="selling-card" data-status="sold"> 
+                    <img src="img/funiture1.jpeg" alt="Item Image">
+                    <div class="selling-details"> 
+                        <h4>Funiture1</h4>
+                        <p class="selling-info"><i class="fa-solid fa-calendar-days"></i>&nbsp;&nbsp; <span class="selling-label">Date</span> <span class="selling-value">: 2024-07-20</span></p>
+                        <p class="selling-info"><i class="fa-solid fa-sack-dollar"></i>&nbsp;&nbsp; <span class="selling-label">Amount</span> <span class="selling-value">: $250</span></p> 
+                        <p class="selling-info"><i class="fa-solid fa-tag"></i>&nbsp;&nbsp; <span class="selling-label">Status</span> <span class="selling-value status-sold">: Sold</span></p>
+                        <button class="view-details">View Details</button>
+                    </div>
+                </div>  
+                <div class="selling-card" data-status="unsold"> 
+                    <img src="img/funiture2.jpg" alt="Item Image">
+                    <div class="selling-details"> 
+                        <h4>Funiture2</h4>
+                        <p class="selling-info"><i class="fa-solid fa-calendar-days"></i>&nbsp;&nbsp; <span class="selling-label">Date</span> <span class="selling-value">: 2024-07-20</span></p> 
+                        <p class="selling-info"><i class="fa-solid fa-sack-dollar"></i>&nbsp;&nbsp; <span class="selling-label">Amount</span> <span class="selling-value">: $250</span></p> 
+                        <p class="selling-info"><i class="fa-solid fa-tag"></i>&nbsp;&nbsp; <span class="selling-label">Status</span> <span class="selling-value status-unsold">: Unsold</span></p>
+                        <button class="view-details">View Details</button>
+                    </div>
+                </div> 
+                <div class="selling-card" data-status="sold"> 
+                    <img src="img/funiture3.jpg" alt="Item Image">
+                    <div class="selling-details"> 
+                        <h4>Funiture3</h4>
+                        <p class="selling-info"><i class="fa-solid fa-calendar-days"></i>&nbsp;&nbsp; <span class="selling-label">Date</span> <span class="selling-value">: 2024-07-20</span></p> 
+                        <p class="selling-info"><i class="fa-solid fa-sack-dollar"></i>&nbsp;&nbsp; <span class="selling-label">Amount</span> <span class="selling-value">: $250</span></p>
+                        <p class="selling-info"><i class="fa-solid fa-tag"></i>&nbsp;&nbsp; <span class="selling-label">Status</span> <span class="selling-value status-sold">: Sold</span></p> 
+                    </div>
+                </div> 
+                <div class="selling-card" data-status="unsold"> 
+                    <img src="img/funiture4.jpg" alt="Item Image">
+                    <div class="selling-details"> 
+                        <h4>Funiture4</h4>
+                        <p class="selling-info"><i class="fa-solid fa-calendar-days"></i>&nbsp;&nbsp; <span class="selling-label">Date</span> <span class="selling-value">: 2024-07-20</span></p> 
+                        <p class="selling-info"><i class="fa-solid fa-sack-dollar"></i>&nbsp;&nbsp; <span class="selling-label">Amount</span> <span class="selling-value">: $250</span></p> 
+                        <p class="selling-info"><i class="fa-solid fa-tag"></i>&nbsp;&nbsp; <span class="selling-label">Status</span> <span class="selling-value status-unsold">: Unsold</span></p> 
+                        <button class="view-details">View Details</button>
+                    </div>
+                </div> 
+                <div class="selling-card" data-status="sold"> 
+                    <img src="img/funiture5.jpg" alt="Item Image">
+                    <div class="selling-details"> 
+                        <h4>Funiture5</h4>
+                        <p class="selling-info"><i class="fa-solid fa-calendar-days"></i>&nbsp;&nbsp; <span class="selling-label">Date</span> <span class="selling-value">: 2024-07-20</span></p> 
+                        <p class="selling-info"><i class="fa-solid fa-sack-dollar"></i>&nbsp;&nbsp; <span class="selling-label">Amount</span> <span class="selling-value">: $250</span></p> 
+                        <p class="selling-info"><i class="fa-solid fa-tag"></i>&nbsp;&nbsp; <span class="selling-label">Status</span> <span class="selling-value status-sold">: Sold</span></p> 
+                        <button class="view-details">View Details</button>
+                    </div>
+                </div> 
+                <div class="selling-card" data-status="unsold"> 
+                    <img src="img/artwork1.jpg" alt="Item Image">
+                    <div class="selling-details"> 
+                        <h4>Artwork1</h4>
+                        <p class="selling-info"><i class="fa-solid fa-calendar-days"></i>&nbsp;&nbsp; <span class="selling-label">Date</span> <span class="selling-value">: 2024-07-20</span></p>
+                        <p class="selling-info"><i class="fa-solid fa-sack-dollar"></i>&nbsp;&nbsp; <span class="selling-label">Amount</span> <span class="selling-value">: $250</span></p> 
+                        <p class="selling-info"><i class="fa-solid fa-tag"></i>&nbsp;&nbsp; <span class="selling-label">Status</span> <span class="selling-value status-unsold">: Unsold</span></p> 
+                        <button class="view-details">View Details</button>
+                    </div>
+                </div> 
+                <div class="selling-card" data-status="sold"> 
+                    <img src="img/artwork2.jpg" alt="Item Image">
+                    <div class="selling-details"> 
+                        <h4>Artwork2</h4>
+                        <p class="selling-info"><i class="fa-solid fa-calendar-days"></i>&nbsp;&nbsp; <span class="selling-label">Date</span> <span class="selling-value">: 2024-07-20</span></p> 
+                        <p class="selling-info"><i class="fa-solid fa-sack-dollar"></i>&nbsp;&nbsp; <span class="selling-label">Amount</span> <span class="selling-value">: $250</span></p> 
+                        <p class="selling-info"><i class="fa-solid fa-tag"></i>&nbsp;&nbsp; <span class="selling-label">Status</span> <span class="selling-value status-sold">: Sold</span></p> 
+                        <button class="view-details">View Details</button>
+                    </div>
+                </div> 
+                <div class="selling-card" data-status="unsold"> 
+                    <img src="img/artwork3.jpg" alt="Item Image">
+                    <div class="selling-details"> 
+                        <h4>Artwork3</h4>
+                        <p class="sellng-info"><i class="fa-solid fa-calendar-days"></i>&nbsp;&nbsp; <span class="selling-label">Date</span> <span class="selling-value">: 2024-07-20</span></p> 
+                        <p class="selling-info"><i class="fa-solid fa-sack-dollar"></i>&nbsp;&nbsp; <span class="selling-label">Amount</span> <span class="selling-value">: $250</span></p> 
+                        <p class="selling-info"><i class="fa-solid fa-tag"></i>&nbsp;&nbsp; <span class="selling-label">Status</span> <span class="selling-value status-unsold">: Unsold</span></p> 
+                        <button class="view-details">View Details</button>
+                    </div>
+                </div> 
+                <!-- Repeat for each selling item with updated content -->
+            </div>
+            <!-- Pagination -->
+            <div class="pagination">
+                <button id="prev-btn">&laquo; Previous</button>
+                <button id="next-btn">Next &raquo;</button>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

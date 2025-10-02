@@ -1,0 +1,243 @@
+body {
+    font-family: 'Merriweather', serif;
+    background-color: #f8f9fa;
+    margin: 0;
+    padding: 0;
+    height: auto;
+}
+.glass-effect {
+    background: rgba(255, 255, 255, 0.2); /* Semi-transparent background */
+    border-radius: 10px; /* Rounded corners */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* Soft shadow for depth */
+    backdrop-filter: blur(10px); /* Blur effect for glass-like appearance */
+    /* border: 1px solid rgba(255, 255, 255, 0.3); Optional border for more definition */
+}
+
+.edit-container {
+    max-width: 100% !important;
+    padding: 30px;
+    background-color: skyblue;
+    margin-left: 75px !important;
+    margin-bottom: -30px;
+}
+.edit-container.full {
+    margin-left: 250px !important;
+}
+
+h2 {
+    font-weight: bold;
+  
+}
+
+.edit-profile-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+}
+
+.left-section, .right-section {
+    flex: 1;
+    min-width: 300px;
+    margin-bottom: 30px;
+}
+
+.profile-section {
+    text-align: center;
+    background-color: transparent;
+    border: 2px solid #ddd;
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 30px;
+}
+
+.profile-section img {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 1px solid #fff;
+    margin-bottom: 20px;
+}
+
+.profile-section button {
+    display: inline-block;
+    margin: 10px 5px 0 5px;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    background-color: #007bff;
+    color: #fff;
+}
+input[type="text"], input[type="email"], input[type="password"] {
+    width: 100%;
+    padding: 10px 15px;
+    margin: 8px 0;
+    display: inline-block;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    box-sizing: border-box;
+    font-size: 16px;
+    transition: all 0.3s ease-in-out;
+}
+
+input[type="password"]::placeholder {
+    color: #888;
+    font-style: italic;
+}
+
+input[type="text"]:focus, input[type="email"]:focus, input[type="password"]:focus {
+    border-color: #0F1035;
+    box-shadow: 0 0 8px rgba(15, 16, 53, 0.4);
+    outline: none;
+}
+
+label {
+    font-weight: bold;
+    margin-top: 10px;
+    display: block;
+}
+
+h3 {
+    margin-bottom: 20px;
+    color: #0F1035;
+}
+
+
+.profile-section button.save-btn {
+    background-color: #28a745;
+}
+
+.password-change-section, .info-section, .categories-section  {
+    background-color: transparent;
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 30px;
+    border: 2px solid #ddd;
+}
+
+.password-change-section h3, .info-section h3, .categories-section h3 {
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+.password-change-section label, .info-section label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.password-change-section input, .info-section input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    margin-bottom: 15px;
+}
+
+.categories-section .tag {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    margin: 5px;
+    padding: 10px 25px 10px 15px; /* Adjust padding for content spacing */
+    background: #f0f0f0;
+    border: 1px solid #ccc;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: background-color 0.3s, color 0.3s;
+    overflow: hidden; /* Hide overflow of icon */
+}
+
+.categories-section .tag.selected {
+    background-color: #007bff;
+    color: #fff;
+}
+
+.categories-section .remove-icon {
+    position: absolute;
+    top: 3px;
+    right: 5px;
+    font-size: 14px;
+    cursor: pointer;
+    color: #0F1035;
+    display: none; /* Initially hidden */
+    transition: color 0.3s;
+    background-color: #fff; /* Background color for visibility */
+    border-radius: 50%;
+    width: 18px;
+    height: 18px;
+    text-align: center;
+    line-height: 18px;
+}
+
+.categories-section .tag.selected .remove-icon {
+    display: block; /* Show only when selected */
+}
+
+.categories-section .tag:hover {
+    background-color: #e0e0e0;
+}
+
+.categories-section .tag.selected:hover {
+    background-color: #0056b3;
+}
+
+
+
+.buttons-section {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 10%;
+}
+
+.cancel-btn, .save-changes-btn {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    margin-left: 10px;
+    cursor: pointer;
+}
+
+/* Cancel Button */
+.cancel-btn {
+    background: #fff;
+    color: #0F1035;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background 0.3s, color 0.3s, border 0.3s;
+}
+
+.cancel-btn:hover {
+    background: #ddd;
+    color: #0F1035;
+    border: 1px solid #0F1035;
+}
+
+/* Save Changes Button */
+.save-changes-btn {
+    background: #0F1035;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background 0.3s, color 0.3s, border 0.3s;
+}
+
+.save-changes-btn:hover {
+    background: #080972;;
+    color: white;
+    border: 1px solid #0F1035;
+}
+
+@media (max-width: 768px) {
+    .container {
+        padding: 15px;
+    }
+
+    .profile-section img {
+        width: 80px;
+        height: 80px;
+    }
+}

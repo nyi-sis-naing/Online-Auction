@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bidding Page</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <style>
+        body {
+            background-color: skyblue;
+            font-family: 'Arial', sans-serif;
+        }
+        .card {
+            border: none;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            color: white;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        ul.cards {
+            width: 960px; /* Adjust the width to fit 3 images with some space */
+            margin-bottom: 70px;
+            height: 300px;
+            list-style-type: none;
+            position: relative;
+            padding: 20px 0;
+            cursor: pointer;
+        }
+
+        ul.cards li.card {
+            background: #FFF;
+            overflow: hidden;
+            height: 300px;
+            width: 300px;
+            border-radius: 10px;
+            position: absolute;
+            left: 0;
+            box-shadow: 1px 2px 2px 0 #aaa;
+            transition: all 0.4s cubic-bezier(.63,.15,.03,1.12);
+        }
+
+        ul.cards li.card.card-1 {
+            z-index: 10;
+            transform: rotateZ(-2deg);
+            left: 0;
+        }
+
+        ul.cards li.card.card-2 {
+            z-index: 9;
+            transform: rotateZ(-7deg);
+            left: 60px; /* Create slight overlap */
+            transition-delay: 0.05s;
+        }
+
+        ul.cards li.card.card-3 {
+            z-index: 8;
+            transform: rotateZ(5deg);
+            left: 120px; /* Create slight overlap */
+            transition-delay: 0.1s;
+        }
+
+        ul.cards li.card.card-4 {
+            z-index: 7;
+            transform: rotateZ(3deg);
+            left: 180px; /* Create slight overlap */
+            transition-delay: 0.15s;
+        }
+
+        ul.cards.transition li.card {
+            transform: rotateZ(0deg);
+        }
+
+        ul.cards.transition li.card.card-1 {
+            left: 0;
+        }
+
+        ul.cards.transition li.card.card-2 {
+            left: 320px;
+        }
+
+        ul.cards.transition li.card.card-3 {
+            left: 640px;
+        }
+
+        ul.cards.transition li.card.card-4 {
+            left: 960px;
+        }
+
+        .product-description {
+            font-size: 23px;
+            text-align: left;
+            margin-bottom: 20px;
+            transition: all 0.4s ease-in-out;
+            padding-top: 70px;
+        }
+
+        /* Hide description on row transition */
+        .img-desc-row.transition .col-lg-6:nth-child(2) {
+            flex-basis: 100%;
+            max-width: 100%;
+        }
+
+        .img-desc-row.transition .product-description {
+            margin-left: 40%;
+            padding-top: 0px;
+        }
+
+        .card.custom-max-price,
+        .card.custom-tenth-max-price,
+        .card.custom-user-bid-price {
+            border-radius: 20px;
+            padding: 20px;
+            color: white;
+            text-align: center;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease-in-out;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(145deg, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.1));
+        }
+
+        .card.custom-max-price {
+            background: linear-gradient(135deg, #f65353, #f14949);
+        }
+
+        .card.custom-tenth-max-price {
+            background: linear-gradient(135deg, #2492ff, #0070e0);
+        }
+
+        .card.custom-user-bid-price {
+            background: linear-gradient(135deg, #6cf99b, #1eff69);
+        }
+
+        .card-title {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        .card-value {
+            font-size: 28px;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        .card.custom-max-price::before,
+        .card.custom-tenth-max-price::before,
+        .card.custom-user-bid-price::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.1);
+            z-index: 0;
+            transition: all 0.3s ease;
+        }
+
+        .card.custom-max-price:hover::before,
+        .card.custom-tenth-max-price:hover::before,
+        .card.custom-user-bid-price:hover::before {
+            background: rgba(0, 0, 0, 0.2);
+        }
+
+        /* .card.custom-max-price:hover,
+        .card.custom-tenth-max-price:hover,
+        .card.custom-user-bid-price:hover {
+            transform: scale(1.05);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+        } */
+
+        .bid-input {
+        width: 70%;
+        border-radius: 50px;
+        border: 2px solid #007bff;
+        padding: 15px;
+        font-size: 18px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        transition: all 0.3s ease;
+        }
+
+        .bid-input:focus {
+            border-color: #0056b3;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+            outline: none;
+        }
+
+        .bid-button {
+            background: linear-gradient(135deg, #0F1035, #0F1035);
+            color: white;
+            border-radius: 50px;
+            padding: 12px 25px;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            border: none;
+            transition: all 0.3s ease;
+            margin-left: 10px;
+            font-size: 18px;
+        }
+
+        .bid-button:hover {
+            background: linear-gradient(135deg, #0F1035, #0F1035);
+            transform: translateY(-3px);
+        }
+        .product-name {
+            text-align: center;
+           
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container mt-5">
+        <!-- Product Name -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <h1 class="product-name">Antique</h1>
+            </div>
+        </div>
+    
+        <!-- Image Section and Product Description Section -->
+        <div class="row img-desc-row">
+            <div class="col-lg-6 col-12">
+                <ul class="cards">
+                    <li class="card card-1">
+                        <img src="img/artwork1.jpg" alt="Artwork 1">
+                    </li>
+                    <li class="card card-2">
+                        <img src="img/artwork2.jpg" alt="Artwork 2">
+                    </li>
+                    <li class="card card-3">
+                        <img src="img/artwork3.jpg" alt="Artwork 3">
+                    </li>
+                    <li class="card card-4">
+                        <img src="img/artwork4.jpg" alt="Artwork 4">
+                    </li>
+                </ul>
+            </div>
+            <div class="col-lg-6 col-12">
+                <div class="product-description">
+                    <p><strong>Seller:</strong> Austin</p>
+                    <p><strong>Initial Price:</strong> $800</p>
+                    <p><strong>Time Remaining:</strong> 2 hours</p>
+                </div>
+            </div>
+        </div>
+    
+        <!-- Bidding Information Section -->
+<div class="row mb-4">
+    <div class="col-4">
+        <div class="card custom-max-price">
+            <h5 class="card-title">Maximum Price</h5>
+            <p class="card-value">$1000</p>
+        </div>
+    </div>
+    <div class="col-4">
+        <div class="card custom-tenth-max-price">
+            <h5 class="card-title">10th Maximum Price</h5>
+            <p class="card-value">$750</p>
+        </div>
+    </div>
+    <div class="col-4">
+        <div class="card custom-user-bid-price">
+            <h5 class="card-title">Your Bid Price</h5>
+            <p class="card-value">$950</p>
+        </div>
+    </div>
+</div>
+
+    
+        <!-- User Input and Bid Button Section -->
+        <div class="row mb-4">
+            <div class="col-12 text-center d-flex justify-content-center align-items-center">
+                <input type="text" id="bid-input" class="form-control bid-input" placeholder="$" />
+                <button class="bid-button">Place Bid</button>
+            </div>
+        </div>
+    </div>
+    
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script>
+        $(document).ready(function(){
+    $('ul.cards').on('click', function(){
+        $(this).toggleClass('transition');
+        $('.img-desc-row').toggleClass('transition');
+    });
+});
+
+    document.getElementById('bid-input').addEventListener('input', function(e) {
+            let value = e.target.value;
+            // Remove any non-numeric characters except for decimal point
+            value = value.replace(/[^0-9.]/g, '');
+            // Ensure only one decimal point is allowed
+            const parts = value.split('.');
+            if (parts.length > 2) {
+                value = parts[0] + '.' + parts.slice(1).join('');
+            }
+            e.target.value = value;
+        });
+    </script>
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

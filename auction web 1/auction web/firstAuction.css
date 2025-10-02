@@ -1,0 +1,14 @@
+.image{
+    border-radius: 2%;
+}
+
+.prices{
+    border-radius: 3%;
+    padding: 10px;
+    color: white;
+    text-align: center;
+}
+
+body{
+    background-color: skyblue;
+}

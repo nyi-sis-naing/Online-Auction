@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Profile</title>
+    <!-- Link Styles -->
+    <link rel="stylesheet" href="userprofile.css">
+    <script defer src="userprofile.js"></script>
+    <!-- bootstrap link -->
+    <!-- <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/css/bootstrap.min.css" integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous">
+    <script src="https://code.jquery.com/jquery-3.2.1.slim.min.js" integrity="sha384-KJ3o2DKtIkvYIK3UENzmM7KCkRr/rE9/Qpg6aAZGJwFDMVNA/GpGFF93hXpG5KkN" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.12.9/dist/umd/popper.min.js" integrity="sha384-ApNbgh9B+Y1QKtv3Rn7W3mgPxhU9K/ScQsAP7hUibX39j7fakFPskvXusvfa0b4Q" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/js/bootstrap.min.js" integrity="sha384-JZR6Spejh4U02d8jOt6vLEHfe/JQGiRRSQQxSfFWpi1MquVdAyjUar5+76PVCmYl" crossorigin="anonymous"></script> -->
+
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">  
+
+     <!-- icons -->
+     <script src="https://unpkg.com/boxicons@2.1.4/dist/boxicons.js"></script>
+     <!-- icons -->
+
+     <!---------------Font awesome------------------->
+    <script src="https://kit.fontawesome.com/3199f86940.js" crossorigin="anonymous"></script>
+ 
+     <!---------font family--------->
+     <link rel="preconnect" href="https://fonts.googleapis.com">
+     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+     <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;0,900;1,300;1,400;1,700;1,900&display=swap" rel="stylesheet">
+</head>
+<body style="background-color: skyblue;">
+    <!-----------Sidebar Section----------->
+    <div class="sidebar">
+        <div class="logo_details">
+            <div class="logo_name">
+                <a href="home.html"style="text-decoration: none; color:white;">
+                    <i class='bx bx-left-arrow-alt' style="color: white;"></i>Home</a>
+            </div>     
+            <i class="bx bx-menu" id="btn" style="color: #fff;"></i>
+        </div>
+        <ul class="nav-list">
+            <!-- <li>
+                <i class="bx bx-search"></i>
+                <input type="text" placeholder="Search...">
+                <span class="tooltip">Search</span>
+            </li> -->
+            <li>
+                <a href="#"   style="background-color: #fff !important;">
+                    <i class="bx bx-grid-alt"></i>
+                    <span class="link_name" >Dashboard</span>
+                </a>
+                <span class="tooltip">Dashboard</span>
+            </li>
+            <li>
+                <a href="currentbid.html">
+                    <i class="bx bx-cart-alt"></i>
+                    <span class="link_name">Current Bids</span>
+                </a>
+                <span class="tooltip">Current Bids</span>
+            </li>
+            <li>
+                <a href="sellanitem.html">
+                    <i class='bx bx-purchase-tag-alt' ></i>
+                    <span class="link_name">Sell an Item</span>
+                </a>
+                <span class="tooltip">Sell an Item</span>
+            </li>
+            <li>
+                <a href="biddingHistory.html">
+                    <i class='bx bx-history'></i>
+                    <span class="link_name">Bidding History</span>
+                </a>
+                <span class="tooltip">Bidding History</span>
+            </li>
+            <li>
+                <a href="sellingHistory.html">
+                    <i class="bx bx-folder"></i>
+                    <span class="link_name">Selling History</span>
+                </a>
+                <span class="tooltip">Selling History</span>
+            </li>
+            <li>
+                <a href="editprofile.html">
+                    <i class='bx bx-edit-alt' ></i>
+                    <span class="link_name">Edit Profile</span>
+                </a>
+                <span class="tooltip">Edit Profile</span>
+            </li>
+            <!-- <li>
+                <a href="#">
+                    <i class="bx bx-cog"></i>
+                    <span class="link_name">Settings</span>
+                </a>
+                <span class="tooltip">Settings</span>
+            </li> -->
+            <li class="profile" style="margin-bottom: 10px;">
+                <div class="profile_details">
+                    <img src="img/user.webp" alt="profile image">
+                    <div class="profile_content">
+                        <div class="name">Ye Yint Aung</div>
+                        
+                    </div>
+                </div>
+                <i class="bx bx-log-out" id="log_out" style="color: #fff;"></i>
+            </li>
+        </ul>
+    </div>
+    <!-----------Sidebar Section End----------->
+
+    <!-----------Dashboard Section----------->
+<section class="home-section" id="home-section">
+    <div class="container">
+        <!-- User Profile Section -->
+       
+       
+        
+        <div class="profile-card">
+            <div class="profile-pic">
+                <img src="img/user.webp" alt="User Avatar" class="profile-img">
+            </div>
+            <div class="profile-details">
+                <h2>Ye Yint Aung</h2>
+                <p>09 962 654 490</p>
+                <p>yeyintaung002@gmail.com</p>
+            </div>
+            <div class="profile-categories">
+                <ul>
+                    <li><span class="icon"></span>🏺Antiques</li>
+                    <li><span class="icon"></span> 🎨 Artwork</li>
+                    <li><span class="icon"></span> 🛋️ Furniture</li>
+                </ul>
+            </div>
+        </div>
+       
+
+        <!-- Profile Statistics Section -->
+        <div class="profile-statistics">
+            <h3>Profile Statistics</h3>
+            <div class="stat-card">
+                <div class="stat-info">
+                    <p class="stat-title">Current Bids</p>
+                    <p class="stat-value">4</p>
+                </div>
+                <button class="btn stat-btn" onclick="viewCurrentItems()">View Details</button>
+            </div>
+            <div class="stat-card">
+                <div class="stat-info">
+                    <p class="stat-title">Items Sold</p>
+                    <p class="stat-value">4</p>
+                </div>
+                <button class="btn stat-btn" onclick="viewSoldItems()">View Details</button>
+            </div>
+            <div class="stat-card">
+                <div class="stat-info">
+                    <p class="stat-title">Items Purchased</p>
+                    <p class="stat-value">5</p>
+                </div>
+                <button class="btn stat-btn" onclick="viewPurchasedItems()">View Details</button>
+            </div>
+        </div>
+
+        <!-- Suggestion Section -->
+        <div class="suggestion-card">
+            <h3>Suggested Auctions for You</h3>
+            <div class="suggestion">
+                <div class="scard">
+                    <div class="viewer-count">
+                        <i class="fa fa-eye"></i> 102
+                    </div>
+                    <img src="img/arti2.jpg" alt="Victorian Elephant" class="trendimg">
+                    <div class="info">
+                        <h3>Gold Hairnet</h3>
+                        <button class="bid-now btn-animated"><i class='bx bx-search-alt' ></i>Explore </button>
+                    </div>
+                </div>
+                <div class="scard">
+                    <div class="viewer-count">
+                        <i class="fa fa-eye"></i> 122
+                    </div>
+                    <img src="img/arti3.jpg" alt="Cultured Necklace" class="trendimg">
+                    <div class="info">
+                        <h3>Golden Throne Chair</h3>
+                        <button class="bid-now btn-animated"><i class='bx bx-search-alt' ></i>Explore</button>
+                    </div>
+                </div>
+                <div class="scard">
+                    <div class="viewer-count">
+                        <i class="fa fa-eye"></i> 99
+                    </div>
+                    <img src="img/arti4.jpg" alt="Ancient Lock" class="trendimg">
+                    <div class="info">
+                        <h3>Seated Cat</h3>
+                        <button class="bid-now btn-animated"><i class='bx bx-search-alt' ></i>Explore </button>
+                    </div>
+                </div>
+                <div class="scard">
+                    <div class="viewer-count">
+                        <i class="fa fa-eye"></i> 122
+                    </div>
+                    <img src="img/arti3.jpg" alt="Cultured Necklace" class="trendimg">
+                    <div class="info">
+                        <h3>Golden Throne Chair</h3>
+                        <button class="bid-now btn-animated"><i class='bx bx-search-alt' ></i>Explore</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+</div>
+</section>
+<!-----------Dashboard Section End----------->
+
+<script>
+    function viewSoldItems() {
+        window.location.href = 'sellingHistory.html?filter=sold';
+    }
+    function viewPurchasedItems() {
+        window.location.href = 'biddingHistory.html?filter=won';
+    }
+    function viewCurrentItems() {
+        window.location.href = 'currentbid.html?filter=all';
+    }
+</script>
+</body>
+</html>

@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <link href="https://cdn.lineicons.com/4.0/lineicons.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-KK94CHFLLe+nY2dmCWGMq91rCGa5gtU4mk92HdvYe+M/SXH301p5ILy+dN9+nJOZ" crossorigin="anonymous">
+    <link rel="stylesheet" href="style.css">
+
+    <!--google material icon-->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Icons"rel="stylesheet">
+
+
+    <link href="https://netdna.bootstrapcdn.com/font-awesome/4.1.0/css/font-awesome.min.css" rel="stylesheet">
+    <script src="https://kit.fontawesome.com/094c1a5071.js" crossorigin="anonymous"></script>
+</head>
+
+<body>
+    <div class="wrapper">
+        <aside id="sidebar">
+            <div class="d-flex">
+                <button class="toggle-btn" type="button">
+                    <i class="lni lni-grid-alt"></i>
+                </button>
+                <div class="sidebar-logo">
+                    <a href="#">Online Auction</a>
+                </div>
+            </div>
+            <ul class="sidebar-nav">
+                <li class="sidebar-item">
+                    <a href="#" class="sidebar-link">
+                        <i class="fa-solid fa-user-shield"></i>
+                        <span>Profile</span>
+                    </a>
+                </li>
+                <li class="sidebar-item">
+                    <a href="#" class="sidebar-link">
+                        <i class="fa-solid fa-tachometer-alt"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li class="sidebar-item">
+                    <a href="#" class="sidebar-link">
+                        <i class="fa-solid fa-user-tie"></i>
+                        <span>User</span>
+                    </a>
+                </li>
+
+                <div class="text-white"><hr></div>
+
+                <li class="sidebar-item">
+                    <a href="#" class="sidebar-link">
+                        <i class="fa-solid fa-tags"></i>
+                        <span>Category</span>
+                    </a>
+                </li>
+
+                <li class="sidebar-item">
+                    <a href="#" class="sidebar-link collapsed has-dropdown" data-bs-toggle="collapse"
+                        data-bs-target="#auctionsDropdown" aria-expanded="false" aria-controls="auctionsDropdown">
+                        <i class="fa-solid fa-box"></i>
+                        <span>Items</span>
+                    </a>
+                    <ul id="auctionsDropdown" class="sidebar-dropdown list-unstyled collapse" data-bs-parent="#sidebar">
+                        <li class="sidebar-item">
+                            <a href="#" class="sidebar-link"><i class="fa-solid fa-question-circle"></i>Requested</a>
+                        </li>
+                        <li class="sidebar-item">
+                            <a href="#" class="sidebar-link"><i class="fa-solid fa-check"></i>Accepted</a>
+                        </li>
+                        <li class="sidebar-item">
+                            <a href="#" class="sidebar-link"><i class="fa-solid fa-hourglass-half"></i>Ongoing</a>
+                        </li>
+                        <li class="sidebar-item">
+                            <a href="#" class="sidebar-link"><i class="fa-solid fa-stopwatch"></i>Completed</a>
+                        </li>
+                    </ul>
+                </li>
+               
+                <div class="text-white"><hr></div>
+
+                <li class="sidebar-item">
+                    <a href="#" class="sidebar-link collapsed has-dropdown" data-bs-toggle="collapse"
+                        data-bs-target="#historyDropdown" aria-expanded="false" aria-controls="historyDropdown">
+                        <i class="fa-solid fa-gavel"></i>
+                        <span>Auction</span>
+                    </a>
+                    <ul id="historyDropdown" class="sidebar-dropdown list-unstyled collapse" data-bs-parent="#sidebar1">
+                        <li class="sidebar-item">
+                            <a href="#" class="sidebar-link"><i class="fa-solid fa-user-tie"></i>Requested Users</a>
+                        </li>
+                        <li class="sidebar-item">
+                            <a href="#" class="sidebar-link"><i class="fa-solid fa-filter"></i>First Stage</a>
+                        </li>
+                        <li class="sidebar-item">
+                            <a href="#" class="sidebar-link"><i class="fa-solid fa-hammer"></i>Second Stage</a>
+                        </li>
+                    </ul>
+                </li>
+
+                <div class="text-white"><hr></div>
+
+                <li class="sidebar-item">
+                    <a href="#" class="sidebar-link">
+                        <i class="fa-solid fa-comments"></i>
+                        <span>Feedback</span>
+                    </a>
+                </li>
+            </ul>
+            <div class="sidebar-footer">
+                <a href="#" class="sidebar-link">
+                    <i class="lni lni-exit"></i>
+                    <span>Logout</span>
+                </a>
+            </div>
+        </aside>
+        <div class="main">
+            <div class="container my-5 px-lg-5 px-md-4 px-3">
+                <div class="row">
+                    <div class="col-12">
+                        <h2 class="mb-4 text-muted">User Management</h2>
+                        <div class="table-responsive-lg">
+                            <table class="table table-bordered table-hover table-striped">
+                                <thead class="thead-dark">
+                                    <tr style="background-color: #b7f2ef;">
+                                        <th scope="col">
+                                            <div class="px-lg-3 py-lg-2 text-muted">Username</div>
+                                        </th>
+                                        <th scope="col">
+                                            <div class="px-lg-3 py-lg-2 text-muted">Email</div>
+                                        </th>
+                                        <th scope="col">
+                                            <div class="px-lg-3 py-lg-2 text-muted">Registration Date</div>
+                                        </th>
+                                        <th scope="col">
+                                            <div class="px-lg-3 py-lg-2 text-muted">Location</div>
+                                        </th>
+                                        <th scope="col">
+                                            <div class="px-lg-3 py-lg-2 text-muted">Actions</div>
+                                        </th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td scope="col">
+                                            <div class="px-lg-3 py-lg-2 text-muted">Aung Aung</div>
+                                        </td>
+                                        <td scope="col">
+                                            <div class="px-lg-3 py-lg-2 text-muted">aungaung@gmail.com</div>
+                                        </td>
+                                        <td scope="col">
+                                            <div class="px-lg-3 py-lg-2 text-muted">12 Dec 2023</div>
+                                        </td>
+                                        <td scope="col">
+                                            <div class="px-lg-3 py-lg-2 text-muted">100, 20th street, Latha</div>
+                                        </td>
+                                        <td scope="col" class="text-center">
+                                            <div class="px-lg-3 py-lg-2">
+                                                <a href="view.html"><button class="btn btn-secondary btn-sm mx-2 my-1 my-lg-0"><i class="fa-solid fa-eye"></i></button></a>
+                                                <button class="btn btn-secondary btn-sm mx-2 my-1 my-lg-0"><i class="fa-solid fa-trash"></i></button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td scope="col">
+                                            <div class="px-lg-3 py-lg-2 text-muted">Kyaw Kyaw</div>
+                                        </td>
+                                        <td scope="col">
+                                            <div class="px-lg-3 py-lg-2 text-muted">kyawkyaw@gmail.com</div>
+                                        </td>
+                                        <td scope="col">
+                                            <div class="px-lg-3 py-lg-2 text-muted">1 Nov 2023</div>
+                                        </td>
+                                        <td scope="col">
+                                            <div class="px-lg-3 py-lg-2 text-muted">20, 10th street, Pazundaung</div>
+                                        </td>
+                                        <td scope="col" class="text-center">
+                                            <div class="px-lg-3 py-lg-2">
+                                                <a href="view.html"><button class="btn btn-secondary btn-sm mx-2 my-1 my-lg-0"><i class="fa-solid fa-eye"></i></button></a>
+                                                <button class="btn btn-secondary btn-sm mx-2 my-1 my-lg-0"><i class="fa-solid fa-trash"></i></button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td scope="col">
+                                            <div class="px-lg-3 py-lg-2 text-muted">Hla Hla</div>
+                                        </td>
+                                        <td scope="col">
+                                            <div class="px-lg-3 py-lg-2 text-muted">hlahla@gmail.com</div>
+                                        </td>
+                                        <td scope="col">
+                                            <div class="px-lg-3 py-lg-2 text-muted">29 Jan 2020</div>
+                                        </td>
+                                        <td scope="col">
+                                            <div class="px-lg-3 py-lg-2 text-muted">100, 20th street, Mandalay</div>
+                                        </td>
+                                        <td scope="col" class="text-center">
+                                            <div class="px-lg-3 py-lg-2">
+                                                <a href="view.html"><button class="btn btn-secondary btn-sm mx-2 my-1 my-lg-0"><i class="fa-solid fa-eye"></i></button></a>
+                                                <button class="btn btn-secondary btn-sm mx-2 my-1 my-lg-0"><i class="fa-solid fa-trash"></i></button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td scope="col">
+                                            <div class="px-lg-3 py-lg-2 text-muted">Mg Mg</div>
+                                        </td>
+                                        <td scope="col">
+                                            <div class="px-lg-3 py-lg-2 text-muted">mgmg@gmail.com</div>
+                                        </td>
+                                        <td scope="col">
+                                            <div class="px-lg-3 py-lg-2 text-muted">22 Feb 2021</div>
+                                        </td>
+                                        <td scope="col">
+                                            <div class="px-lg-3 py-lg-2 text-muted">56, 25th street, Taunggyi</div>
+                                        </td>
+                                        <td scope="col" class="text-center">
+                                            <div class="px-lg-3 py-lg-2">
+                                                <a href="view.html"><button class="btn btn-secondary btn-sm mx-2 my-1 my-lg-0"><i class="fa-solid fa-eye"></i></button></a>
+                                                <button class="btn btn-secondary btn-sm mx-2 my-1 my-lg-0"><i class="fa-solid fa-trash"></i></button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td scope="col">
+                                            <div class="px-lg-3 py-lg-2 text-muted">Mya Mya</div>
+                                        </td>
+                                        <td scope="col">
+                                            <div class="px-lg-3 py-lg-2 text-muted">myamya@gmail.com</div>
+                                        </td>
+                                        <td scope="col">
+                                            <div class="px-lg-3 py-lg-2 text-muted">1 Jun 2019</div>
+                                        </td>
+                                        <td scope="col">
+                                            <div class="px-lg-3 py-lg-2 text-muted">100, 20th street, Latha</div>
+                                        </td>
+                                        <td scope="col" class="text-center">
+                                            <div class="px-lg-3 py-lg-2">
+                                                <a href="view.html"><button class="btn btn-secondary btn-sm mx-2 my-1 my-lg-0"><i class="fa-solid fa-eye"></i></button></a>
+                                                <button class="btn btn-secondary btn-sm mx-2 my-1 my-lg-0"><i class="fa-solid fa-trash"></i></button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+        
+                        <!-- Pagination Section -->
+                        <nav aria-label="Page navigation" class="mt-5">
+                            <ul class="pagination justify-content-center">
+                                <li class="page-item disabled">
+                                    <a class="page-link text-muted" href="#" tabindex="-1" aria-disabled="true">Previous</a>
+                                </li>
+                                <li class="page-item"><a class="page-link text-muted" href="#">1</a></li>
+                                <li class="page-item"><a class="page-link text-muted" href="#">2</a></li>
+                                <li class="page-item"><a class="page-link text-muted" href="#">3</a></li>
+                                <li class="page-item">
+                                    <a class="page-link text-muted" href="#">Next</a>
+                                </li>
+                            </ul>
+                        </nav>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        
+        
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-ENjdO4Dr2bkBIFxQpeoTz1HIcje39Wm4jDKdf19U8gI4ddQ3GYNS7NTKfAdVQSZe"
+        crossorigin="anonymous"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>

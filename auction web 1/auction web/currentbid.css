@@ -1,0 +1,17 @@
+.selling-card {
+    position: relative;
+    /* Other styles */
+}
+
+.status-indicator {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background-color: red;
+    color: white;
+    padding: 5px;
+    border-radius: 3px;
+    font-size: 12px;
+    font-weight: bold;
+    z-index: 10;
+}

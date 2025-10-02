@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?><project-modules id="moduleCoreId" project-version="1.5.0">
+    <wb-module deploy-name="Online Auction">
+        <wb-resource deploy-path="/" source-path="/src/main/webapp" tag="defaultRootSource"/>
+        <wb-resource deploy-path="/WEB-INF/classes" source-path="/auction-20240824T135633Z-001/Auction1/src"/>
+        <wb-resource deploy-path="/WEB-INF/classes" source-path="/Auction_Admin/src"/>
+        <wb-resource deploy-path="/WEB-INF/classes" source-path="/Auction_Project/src"/>
+        <wb-resource deploy-path="/WEB-INF/classes" source-path="/AuctionSpring/src"/>
+        <property name="context-root" value="Online_Auction"/>
+        <property name="java-output-path" value="/Online Auction/AuctionSpring/build/classes"/>
+    </wb-module>
+</project-modules>
